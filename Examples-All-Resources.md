@@ -142,7 +142,7 @@ resources:
       gpoName: Contoso Security Baseline
       key: HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop
       valueName: ScreenSaveTimeOut
-      type: DWord
+      type: String
       value: 600
       ensure: Present
 
