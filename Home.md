@@ -20,6 +20,102 @@ This examples page includes:
 - full sample for every resource with required and optional properties
 - one combined end-to-end sample using all resources
 
+## Prerequisites
+
+These resources require:
+
+- Windows with Active Directory access to a domain
+- PowerShell 5.1 or PowerShell 7
+- DSC v3 CLI (`dsc`)
+- GroupPolicy PowerShell module (GPMC/RSAT components)
+
+### Install DSC v3
+
+If `dsc` is not already installed:
+
+```powershell
+winget install Microsoft.DesiredStateConfiguration
+```
+
+Verify:
+
+```powershell
+dsc --version
+```
+
+### Install Group Policy prerequisites
+
+Windows 11 client:
+
+```powershell
+Add-WindowsCapability -Online -Name "Rsat.GroupPolicy.Management.Tools~~~~0.0.1.0"
+```
+
+Windows Server:
+
+```powershell
+Install-WindowsFeature -Name GPMC -IncludeManagementTools
+```
+
+Verify GroupPolicy module:
+
+```powershell
+Get-Module -ListAvailable GroupPolicy
+```
+
+## Add Resources To DSC Root Folder
+
+DSC discovers resources from folders in `PATH`. The simplest approach is to copy all resource files to one root folder and add that folder to `PATH`.
+
+### 1. Create a root folder
+
+```powershell
+$dscRoot = 'C:\DSC\Resources\ADSGroupPolicyDSCv3'
+New-Item -ItemType Directory -Path $dscRoot -Force | Out-Null
+```
+
+### 2. Copy resource files from this repo
+
+Run in the repository root (`ADSGroupPolicyDSCv3`):
+
+```powershell
+$dscRoot = 'C:\DSC\Resources\ADSGroupPolicyDSCv3'
+
+Copy-Item .\resources\GPO\ActiveDirectory.GroupPolicy.GPO.dsc.resource.json $dscRoot -Force
+Copy-Item .\resources\GPO\ActiveDirectory.GroupPolicy.GPO.ps1 $dscRoot -Force
+
+Copy-Item .\resources\GPLink\ActiveDirectory.GroupPolicy.GPLink.dsc.resource.json $dscRoot -Force
+Copy-Item .\resources\GPLink\ActiveDirectory.GroupPolicy.GPLink.ps1 $dscRoot -Force
+
+Copy-Item .\resources\GPRegistryValue\ActiveDirectory.GroupPolicy.GPRegistryValue.dsc.resource.json $dscRoot -Force
+Copy-Item .\resources\GPRegistryValue\ActiveDirectory.GroupPolicy.GPRegistryValue.ps1 $dscRoot -Force
+
+Copy-Item .\resources\GPPrefRegistryValue\ActiveDirectory.GroupPolicy.GPPrefRegistryValue.dsc.resource.json $dscRoot -Force
+Copy-Item .\resources\GPPrefRegistryValue\ActiveDirectory.GroupPolicy.GPPrefRegistryValue.ps1 $dscRoot -Force
+```
+
+### 3. Add root folder to user PATH
+
+```powershell
+$dscRoot = 'C:\DSC\Resources\ADSGroupPolicyDSCv3'
+[Environment]::SetEnvironmentVariable('PATH', "$env:PATH;$dscRoot", 'User')
+```
+
+Open a new terminal session after updating `PATH`.
+
+### 4. Verify discovery
+
+```powershell
+dsc resource list | Select-String 'ActiveDirectory.GroupPolicy/'
+```
+
+Expected resource types include:
+
+- `ActiveDirectory.GroupPolicy/GPO`
+- `ActiveDirectory.GroupPolicy/GPLink`
+- `ActiveDirectory.GroupPolicy/GPRegistryValue`
+- `ActiveDirectory.GroupPolicy/GPPrefRegistryValue`
+
 ## CLI usage
 
 ```powershell
