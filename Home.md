@@ -19,6 +19,9 @@ This examples page includes:
 - required-only sample for every resource
 - full sample for every resource with required and optional properties
 - one combined end-to-end sample using all resources
+- `export` samples, scoped to a single GPO or unscoped for every GPO
+
+The repository's `examples` folder also has ready-to-run `export-*.dsc.yaml` files (e.g. `export-all-resources.dsc.yaml`, `export-gpo-registry-values.dsc.yaml`).
 
 ## Prerequisites
 
@@ -127,4 +130,7 @@ dsc config set -f .\all-resources.dsc.yaml
 
 # Inspect current state
 dsc config get -f .\all-resources.dsc.yaml
+
+# Export existing state into a reusable configuration document
+dsc config export -f .\export-all-resources.dsc.yaml -o yaml > gpo-current-state.dsc.yaml
 ```

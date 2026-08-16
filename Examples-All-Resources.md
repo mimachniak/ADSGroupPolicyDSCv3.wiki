@@ -170,3 +170,38 @@ dsc config set -w -f .\all-resources.dsc.yaml
 # Apply changes
 dsc config set -f .\all-resources.dsc.yaml
 ```
+
+## 4. Export samples
+
+Every resource supports `export`. Declaring the identifying property (`name` for GPO, `gpoName`/`target` for GPLink, `gpoName` for GPRegistryValue/GPPrefRegistryValue) scopes the export to that single GPO; omitting properties entirely exports every existing instance.
+
+```yaml
+$schema: https://aka.ms/dsc/schemas/v3/bundled/config/document.json
+resources:
+
+  - name: DSC-Test GPO state
+    type: ActiveDirectory.GroupPolicy/GPO
+    properties:
+      name: DSC-Test
+
+  - name: DSC-Test GPO links
+    type: ActiveDirectory.GroupPolicy/GPLink
+    properties:
+      gpoName: DSC-Test
+
+  - name: DSC-Test GPO Registry Policy Values
+    type: ActiveDirectory.GroupPolicy/GPRegistryValue
+    properties:
+      gpoName: DSC-Test
+
+  - name: DSC-Test GPO Preference Registry Values
+    type: ActiveDirectory.GroupPolicy/GPPrefRegistryValue
+    properties:
+      gpoName: DSC-Test
+```
+
+```powershell
+dsc config export -f .\export-gpo.dsc.yaml -o yaml > gpo-current-state.dsc.yaml
+```
+
+To export every GPO in the domain instead of a single one, omit the `properties` block entirely for each resource (see `export-all-resources.dsc.yaml` in the `examples` folder).

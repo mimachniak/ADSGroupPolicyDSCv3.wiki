@@ -7,12 +7,21 @@ Manages links between a GPO and AD targets (OU, domain, site).
 - `get`
 - `test`
 - `set`
+- `export`
 
 What-if is supported via DSC CLI:
 
 ```powershell
 dsc config set -w -f <file>.dsc.yaml
 ```
+
+### Export
+
+```powershell
+dsc config export -f <file>.dsc.yaml -o yaml > gpo-links-current.dsc.yaml
+```
+
+Declaring `gpoName` filters the export to links for that GPO; declaring `target` scopes it to a single OU/domain/site instead. Omit both to export every link in the domain (requires the ActiveDirectory module to enumerate targets). See `export-linked-to-ou-.dsc.yaml` in the `examples` folder.
 
 ## Required properties
 

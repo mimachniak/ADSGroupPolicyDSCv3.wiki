@@ -11,12 +11,21 @@ Manages Administrative Template-style registry policy values in a GPO with:
 - `get`
 - `test`
 - `set`
+- `export`
 
 What-if is supported via DSC CLI:
 
 ```powershell
 dsc config set -w -f <file>.dsc.yaml
 ```
+
+### Export
+
+```powershell
+dsc config export -f <file>.dsc.yaml -o yaml > gpo-registry-values-current.dsc.yaml
+```
+
+Declaring `gpoName` scopes the export to every registry policy value in that single GPO; omitting it exports registry values for every GPO. Binary values are exported as a compact Base64 string. See `export-gpo-registry-values.dsc.yaml` in the `examples` folder.
 
 ## Required properties
 

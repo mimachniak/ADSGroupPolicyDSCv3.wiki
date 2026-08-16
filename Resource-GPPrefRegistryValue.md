@@ -13,12 +13,21 @@ Unlike `GPRegistryValue`, preference items support `action` (`Create`, `Replace`
 - `get`
 - `test`
 - `set`
+- `export`
 
 What-if is supported via DSC CLI:
 
 ```powershell
 dsc config set -w -f <file>.dsc.yaml
 ```
+
+### Export
+
+```powershell
+dsc config export -f <file>.dsc.yaml -o yaml > gpo-pref-registry-values-current.dsc.yaml
+```
+
+Declaring `gpoName` scopes the export to every preference registry item in that single GPO (both `User` and `Computer` context); omitting it exports items for every GPO. Binary values are exported as a compact Base64 string. See `export-gpo-pref-registry-values.dsc.yaml` in the `examples` folder.
 
 ## Required properties
 

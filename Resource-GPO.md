@@ -7,12 +7,21 @@ Manages Group Policy Objects (GPOs): create, update, remove, and inspect state.
 - `get`
 - `test`
 - `set`
+- `export`
 
 What-if is supported via DSC CLI:
 
 ```powershell
 dsc config set -w -f <file>.dsc.yaml
 ```
+
+### Export
+
+```powershell
+dsc config export -f <file>.dsc.yaml -o yaml > gpo-current-state.dsc.yaml
+```
+
+Declaring `name` scopes the export to that single GPO; omitting it exports every GPO in the domain. See `export-inventory.dsc.yaml` and `export-all-resources.dsc.yaml` in the `examples` folder.
 
 ## Required properties
 
