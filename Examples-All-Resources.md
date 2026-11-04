@@ -205,3 +205,5 @@ dsc config export -f .\export-gpo.dsc.yaml -o yaml > gpo-current-state.dsc.yaml
 ```
 
 To export every GPO in the domain instead of a single one, omit the `properties` block entirely for each resource (see `export-all-resources.dsc.yaml` in the `examples` folder).
+
+For local security policy exports using `secedit`, see [Export Local Security Policy](Export-Local-Security-Policy).

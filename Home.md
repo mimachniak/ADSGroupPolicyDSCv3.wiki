@@ -23,6 +23,10 @@ This examples page includes:
 
 The repository's `examples` folder also has ready-to-run `export-*.dsc.yaml` files (e.g. `export-all-resources.dsc.yaml`, `export-gpo-registry-values.dsc.yaml`).
 
+## Guides
+
+- [Export Local Security Policy](Export-Local-Security-Policy) - export security settings to an INF template using `secedit`.
+
 ## Prerequisites
 
 These resources require:
